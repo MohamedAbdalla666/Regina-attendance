@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regina Attendance</title>
+<meta name="apple-mobile-web-app-title" content="Regina">
+<meta name="application-name" content="Regina">
+<meta name="theme-color" content="#1a3463">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+  html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:linear-gradient(160deg,#1e3a6c,#0b1834);color:#fff}
+  .w{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center}
+  img{width:120px;height:120px;border-radius:28px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  h1{font-size:20px;margin:0}
+  p{margin:0;opacity:.8;font-size:14px;line-height:1.7;max-width:340px}
+  a.b{display:inline-block;background:#e0a458;color:#0b1834;text-decoration:none;font-weight:800;padding:13px 28px;border-radius:14px;font-size:16px}
+  .tip{display:none;background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.8;max-width:360px}
+</style>
+</head>
+<body>
+<div class="w">
+  <img src="icon-512.png" alt="Regina">
+  <h1>Regina Attendance</h1>
+  <p id="msg">جاري فتح نظام الحضور… · Opening…</p>
+  <a class="b" id="go" href="#">افتح السيستم · Open</a>
+  <div class="tip" id="tip">
+    لو لسه ماحطّتش الأيقونة: <b>آيفون</b> Safari ← زرار المشاركة ← «إضافة إلى الشاشة الرئيسية». <b>أندرويد</b> Chrome ← النقط التلاتة ← «إضافة إلى الشاشة الرئيسية».
+  </div>
+</div>
+<script>
+  /* رابط المديرين في نظام الحضور */
+  var APP = "https://script.google.com/a/macros/pastaregina.com/s/AKfycbwT8a5jvBPe6BPP70jxxgRlluqKo8XTH9aIh6MrCU4LBo9pdsaOurkHsfveL5gldpM8Hg/exec?m=1";
+  document.getElementById("go").href = APP;
+  /* أول مرة (قبل ما يتحط كأيقونة) بنسيب الصفحة دي ظاهرة علشان المدير يقدر يعمل «إضافة إلى الشاشة الرئيسية» من غير ما تتحوّل.
+     بعد كده (لما يفتح من الأيقونة أو بعد أول زيارة) بتحوّل على السيستم على طول. */
+  var seen = false;
+  try { seen = localStorage.getItem("regina_seen") === "1"; localStorage.setItem("regina_seen", "1"); } catch (e) { }
+  var fromIcon = /[?&]src=icon/.test(location.search) || window.navigator.standalone === true;
+  if (seen || fromIcon) { location.replace(APP); }
+  else { document.getElementById("msg").textContent = "حط الصفحة دي أيقونة على موبايلك، وبعدين افتح السيستم · Add this page to your home screen, then open the app"; document.getElementById("tip").style.display = "block"; }
+</script>
+</body>
+</html>
